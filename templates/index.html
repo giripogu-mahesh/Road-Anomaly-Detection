@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Anomaly Detection - YOLOv11 Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                </svg>
+            </div>
+            <span class="logo-text">RoadGuard AI</span>
+        </div>
+
+        <ul class="nav-links">
+            <li class="nav-item active" data-tab="dashboard-tab">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H5v-5h5v5zm0-7H5V5h5v5zm9 7h-7v-5h7v5zm0-7h-7V5h7v5z"/>
+                </svg>
+                Dashboard
+            </li>
+            <li class="nav-item" data-tab="image-tab">
+                <svg viewBox="0 0 24 24">
+                    <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                </svg>
+                Image Detection
+            </li>
+            <li class="nav-item" data-tab="video-tab">
+                <svg viewBox="0 0 24 24">
+                    <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+                </svg>
+                Video Detection
+            </li>
+            <li class="nav-item" data-tab="webcam-tab">
+                <svg viewBox="0 0 24 24">
+                    <path d="M13 14v-2c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v8c0 .55.45 1 1 1h8c.55 0 1-.45 1-1v-2c0-.55.45-1 1-1h6c.55 0 1-.45 1-1v-2c0-.55-.45-1-1-1h-6c-.55 0-1 .45-1 1zm-5 4c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+                </svg>
+                Live Webcam
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <p>RoadGuard AI v1.0.0</p>
+            <p style="margin-top: 0.25rem; font-size: 0.65rem; opacity: 0.5;">YOLOv11 Engine</p>
+        </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <header class="header">
+            <div class="header-title">
+                <h1>Road Anomaly Detection</h1>
+                <p class="header-subtitle font-body">Computer Vision System for Automated Road Condition Surveying</p>
+            </div>
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System Live
+            </div>
+        </header>
+
+        <!-- ========================================== -->
+        <!-- DASHBOARD TAB (HOME) -->
+        <!-- ========================================== -->
+        <section id="dashboard-tab" class="tab-pane active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Model Weights</span>
+                    <span class="stat-value" style="color: var(--accent-cyan);">YOLOv11n</span>
+                    <span class="stat-desc">5.5MB file size</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Training DURATION</span>
+                    <span class="stat-value" style="color: var(--accent-purple);">100 Epochs</span>
+                    <span class="stat-desc">Fully trained RDD2022 dataset</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Classes Monitored</span>
+                    <span class="stat-value" style="color: var(--accent-blue);">5 Types</span>
+                    <span class="stat-desc">Cracks & potholes</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">mAP50 Validation</span>
+                    <span class="stat-value" style="color: var(--accent-success);">82.4%</span>
+                    <span class="stat-desc">Mean Average Precision</span>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Validation Curves & Metrics -->
+                <div class="card-panel">
+                    <h2 class="card-title">Model Performance Metrics</h2>
+                    <div class="curves-container">
+                        <div class="curve-wrapper">
+                            <img src="/runs/detect/runs/yolo11n_100epochs/confusion_matrix.png" alt="Confusion Matrix" onerror="this.style.display='none';">
+                            <span class="curve-title">Confusion Matrix (Normalized)</span>
+                        </div>
+                        <div class="curve-wrapper">
+                            <img src="/runs/detect/runs/yolo11n_100epochs/results.png" alt="Training Detections" onerror="this.style.display='none';">
+                            <span class="curve-title">Training Metrics (Loss & mAP)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Configuration -->
+                <div class="card-panel">
+                    <h2 class="card-title">Detector Configurations</h2>
+                    <div class="model-info-list">
+                        <div class="info-item">
+                            <span class="info-label">Confidence Threshold</span>
+                            <span class="info-value">0.25 (Default)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Intersection over Union</span>
+                            <span class="info-value">0.45</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Inference Target</span>
+                            <span class="info-value"><span class="badge-model">CPU / GPU Auto</span></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Framework</span>
+                            <span class="info-value">Ultralytics YOLOv11</span>
+                        </div>
+                        <div class="info-item" style="border: none; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
+                            <span class="info-label">Recognized Anomalies:</span>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem;">
+                                <span class="class-badge badge-0">0: Longitudinal Crack</span>
+                                <span class="class-badge badge-1">1: Transverse Crack</span>
+                                <span class="class-badge badge-2">2: Alligator Crack</span>
+                                <span class="class-badge badge-3">3: Other Corruption</span>
+                                <span class="class-badge badge-4">4: Pothole</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- IMAGE DETECTION TAB -->
+        <!-- ========================================== -->
+        <section id="image-tab" class="tab-pane">
+            <div class="upload-container">
+                <label for="imageInput" class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                        </svg>
+                    </div>
+                    <div class="upload-text">
+                        <h3>Drag & drop a road image here</h3>
+                        <p>Supports PNG, JPG, JPEG formats</p>
+                    </div>
+                    <span class="btn-upload" id="btnSelectImage">Browse Local Files</span>
+                </label>
+                <input type="file" id="imageInput" accept="image/*" style="display: none;">
+
+                <!-- Results Output -->
+                <div id="imageResults" style="display: none;">
+                    <div class="results-grid">
+                        <!-- Left: Slide View -->
+                        <div class="card-panel" style="padding: 1.5rem;">
+                            <h3 class="card-title">Annotated Detections <span class="card-subtitle">Drag slider to compare (Original on left, YOLO on right)</span></h3>
+                            <div class="comparison-box">
+                                <img id="originalImg" class="comparison-img" src="" alt="Original Image">
+                                <div id="compOverlay" class="comparison-overlay" style="width: 50%;">
+                                    <img id="annotatedImg" src="" alt="Predicted Image">
+                                </div>
+                                <div id="sliderHandle" class="slider-handle" style="left: 50%;"></div>
+                                <div id="sliderBtn" class="slider-button" style="left: 50%;">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Anomaly List -->
+                        <div class="card-panel" style="padding: 1.5rem;">
+                            <h3 class="card-title">Inference Breakdown <span class="card-subtitle">Total Detections: <span id="totalDetections" style="color: var(--accent-cyan); font-weight: bold; font-size: 1.1rem;">0</span></span></h3>
+                            <div class="table-container">
+                                <table class="detection-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Anomaly Type</th>
+                                            <th>Detections</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="classCountsTable">
+                                        <!-- Populated via Javascript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <a href="#" id="downloadReportBtn" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%; justify-content: center; display: none;">
+                                <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
+                                    <path d="M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 8.5H10v1H9v-1zm5 1.5h1v1.5h-1V10zM2 6v14c0 1.1.9 2 2 2h14v-2H4V6H2z"/>
+                                </svg>
+                                Download PDF Report
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Test Gallery -->
+                <div class="card-panel samples-panel">
+                    <h3 class="card-title" style="margin-bottom: 1rem;">Test Samples Gallery <span class="card-subtitle">Click to quickly test model with sample images</span></h3>
+                    <div class="samples-grid" id="sampleGrid">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIDEO DETECTION TAB -->
+        <!-- ========================================== -->
+        <section id="video-tab" class="tab-pane">
+            <div class="upload-container">
+                <label for="videoInput" class="upload-zone" id="videoUploadZone">
+                    <div class="upload-icon" style="color: var(--accent-purple); background: rgba(139, 92, 246, 0.1);">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+                        </svg>
+                    </div>
+                    <div class="upload-text">
+                        <h3>Drag & drop a road video here</h3>
+                        <p>Supports MP4, AVI, MOV formats</p>
+                    </div>
+                    <span class="btn-upload" id="btnSelectVideo" style="background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink)); box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);">Browse Local Files</span>
+                </label>
+                <input type="file" id="videoInput" accept="video/*" style="display: none;">
+
+                <!-- Video progress monitoring -->
+                <div class="progress-panel" id="videoProgressPanel">
+                    <div class="progress-header">
+                        <span>Processing Frames...</span>
+                        <span id="videoProgressPercent">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" id="videoProgressBar"></div>
+                    </div>
+                    <pre class="progress-log" id="videoProgressLog">> Waiting for upload...</pre>
+                </div>
+
+                <!-- Video Results Output -->
+                <div id="videoResultsPanel" style="display: none; margin-top: 2rem;">
+                    <div class="results-grid">
+                        <div class="card-panel">
+                            <h3 class="card-title">Processed Output Stream</h3>
+                            <div class="video-player-container">
+                                <video id="processedVideoPlayer" controls>
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                        </div>
+                        <div class="card-panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+                            <h3 class="card-title">Video Metrics</h3>
+                            <div id="videoStatsContainer" style="display: flex; flex-direction: column; gap: 1rem; flex-grow: 1; justify-content: center;">
+                                <!-- Filled by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- WEBCAM LIVE DETECTION TAB -->
+        <!-- ========================================== -->
+        <section id="webcam-tab" class="tab-pane">
+            <div class="webcam-layout">
+                <!-- Stream Box -->
+                <div class="card-panel" style="padding: 1.5rem;">
+                    <h3 class="card-title">Live Vision Stream <span class="card-subtitle">Server-side processing over WebSockets</span></h3>
+                    <div class="webcam-stream-box">
+                        <div class="fps-indicator" id="webcamFps">FPS: 0</div>
+                        <canvas id="webcamCanvas" width="640" height="480"></canvas>
+                        <video id="webcamVideo" width="640" height="480" autoplay playsinline></video>
+                    </div>
+                    <div class="webcam-controls">
+                        <button class="btn btn-primary" id="btnStartWebcam">
+                            <svg style="width: 20px; height: 20px; fill: currentColor;" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+                            </svg>
+                            Start Camera
+                        </button>
+                        <button class="btn btn-danger" id="btnStopWebcam" style="display: none;">
+                            <svg style="width: 20px; height: 20px; fill: currentColor;" viewBox="0 0 24 24">
+                                <path d="M6 19h12V5H6v14z"/>
+                            </svg>
+                            Stop Camera
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Alert Log -->
+                <div class="card-panel webcam-alerts">
+                    <h3 class="card-title">Live Alert Feed <span class="card-subtitle">Real-time detection events</span></h3>
+                    <div class="alerts-list" id="liveAlertsList">
+                        <div class="placeholder-text">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M17 12c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm-1.6 7.7L13.7 18l.8-.8 1.9 1.9-1 .8zm3.2-1.9l-.8.8-1.9-1.9 1-.8.8.8z"/>
+                            </svg>
+                            <p>Waiting for live detections...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Webcam Recorded Session Output -->
+            <div id="webcamResultsPanel" style="display: none; margin-top: 2rem;">
+                <div class="results-grid">
+                    <div class="card-panel">
+                        <h3 class="card-title">Recorded Session Preview</h3>
+                        <div class="video-player-container">
+                            <video id="webcamVideoPlayer" controls>
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                    <div class="card-panel" style="display: flex; flex-direction: column; justify-content: center;">
+                        <h3 class="card-title">Webcam Session Status</h3>
+                        <div style="text-align: center; color: var(--text-secondary); display: flex; flex-direction: column; gap: 1rem; align-items: center;">
+                            <div style="background: rgba(16, 185, 129, 0.1); color: var(--accent-success); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 50%; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;">
+                                <svg style="width: 32px; height: 32px; fill: currentColor;" viewBox="0 0 24 24">
+                                    <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 style="color: #fff; font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem;">Session Saved!</h4>
+                                <p style="font-size: 0.9rem;">Your live webcam session has been processed and saved as an annotated MP4 video file on the server.</p>
+                            </div>
+                            <a href="#" id="downloadWebcamSessionBtn" class="btn btn-primary" style="width: 100%; justify-content: center;" download>
+                                <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24">
+                                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+                                </svg>
+                                Download Annotated Video
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
