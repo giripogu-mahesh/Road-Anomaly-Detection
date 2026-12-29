@@ -1,28 +1,39 @@
-# RoadGuard AI - Road Anomaly Detection Dashboard
+# RoadGuard AI | Road damage detection
 
-RoadGuard AI is a deep learning-based Road Anomaly Detection web application powered by **FastAPI** and **YOLOv11**. It detects road cracks (longitudinal, transverse, alligator), potholes, and other corruptions from images, videos, and live webcam feeds.
+Inspect a photo, upload a video or stream webcam frames through a FastAPI dashboard. The [dataset configuration](data.yaml) defines five classes: longitudinal crack, transverse crack, alligator crack, other corruption and pothole.
 
----
+## Validation results
 
-## 🌟 Key Features
+[YOLO11n training log](runs/detect/runs/yolo11n_100epochs/results.csv) · Epoch 100 · Bounding boxes
 
-1. **Model Performance Analytics (Dashboard)**: View metrics from model training, including normalized confusion matrices and training progression logs.
-2. **Interactive Image Detection**: Upload your own image or choose from a gallery of 30 test samples. Slide to compare original versus YOLO-detected road anomalies in real-time.
-3. **Video Processing Queue**: Upload road inspection video clips, monitor real-time frame progress via Server-Sent Events (SSE), and download or preview annotated video output.
-4. **Live Webcam Scanning**: Conduct live scans over WebSockets. Frames are captured, encoded, processed on the backend, and returned with overlays at a fast frame-rate.
-5. **Categorized Anomalies**:
-   * `0`: Longitudinal Crack
-   * `1`: Transverse Crack
-   * `2`: Alligator Crack
-   * `3`: Other Corruption
-   * `4`: Pothole
+| Precision | Recall | mAP@50 | mAP@50–95 |
+| ---: | ---: | ---: | ---: |
+| 63.45% | 54.69% | 58.98% | 31.96% |
 
----
+These figures describe the final validation row. The saved best checkpoint may come from a different epoch. No held-out test score is inferred here.
 
-## 🛠️ Project Structure
+[Precision–recall curve](runs/detect/runs/yolo11n_100epochs/BoxPR_curve.png) · [Confusion matrix](runs/detect/runs/yolo11n_100epochs/confusion_matrix.png)
+
+## Check the checkpoint first
+
+The [predictor](models/predict.py) looks for `runs/detect/runs/yolo11n_100epochs/weights/best.pt` relative to the working directory. If the file is missing, it falls back to generic `yolo11n.pt` weights. Those class IDs do not correspond to the dashboard’s five road damage labels.
+
+Start the server from the repository root. Check the **Loading YOLO model from** message before interpreting results. If it shows the fallback, restore the trained checkpoint first.
+
+## Input modes
+
+| Input | Processing | Where to look |
+| --- | --- | --- |
+| Image | Run detection on one upload and inspect the annotated output | [Image route](routes/image.py) |
+| Video | Return a task ID and stream progress through Server-Sent Events | [Video route](routes/video.py) |
+| Webcam | Exchange live frames over a WebSocket | [Webcam route](routes/webcam.py) |
+
+Try one of the [sample images](sample_test_30/) first. Compare the boxes with the original image and look for missed cracks and false detections before moving to video.
+
+## Project Structure
 
 ```text
-Road_Anomaly/
+Road-Anomaly-Detection/
 ├── app.py                     # Main FastAPI Entrypoint
 ├── data.yaml                  # YOLO Dataset Configurations
 ├── sample_test_30/            # Gallery of 30 Test Images
@@ -35,7 +46,7 @@ Road_Anomaly/
 │   └── webcam.py              # WebSocket webcam streaming endpoint
 ├── static/
 │   ├── css/
-│   │   └── style.css          # Premium Dark-themed styling
+│   │   └── style.css          # Dashboard styles
 │   ├── js/
 │   │   └── app.js             # UI controls, WebSockets & SSE client
 │   ├── uploads/               # Saved original uploads (temporary)
@@ -46,10 +57,10 @@ Road_Anomaly/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Prerequisites
-Ensure you have Python 3.8+ installed. It is highly recommended to run this project inside a virtual environment.
+Use a Python virtual environment compatible with the packages in [requirements.txt](requirements.txt).
 
 ### 2. Install Dependencies
 Activate your virtual environment and install the required libraries:
@@ -69,7 +80,7 @@ Open your browser and navigate to:
 
 ---
 
-## 🔧 Model Optimization (Optional)
+## Model Optimization (Optional)
 
 To improve detection capabilities, you can:
 * **Train longer**: Run more epochs on the RDD2022 dataset.
